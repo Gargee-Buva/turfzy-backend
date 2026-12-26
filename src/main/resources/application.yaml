@@ -1,0 +1,91 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/turf_booking?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: 587
+    username: ${MAIL_USERNAME:turfbookingappln@gmail.com}
+    password: ${MAIL_PASSWORD:tbhvlguiscvtfaey}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        connectiontimeout: 5000
+        timeout: 5000
+        writetimeout: 5000
+        debug: false
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  jackson:
+    time-zone: Asia/Kolkata
+    serialization:
+      write-dates-as-timestamps: false
+    date-format: yyyy-MM-dd HH:mm:ss
+
+# ======================== App Custom Properties ========================
+app:
+  jwt:
+    secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+    # 100 years in ms — session expires only on logout (token discarded client-side)
+    expiration: 3153600000000
+
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000,http://localhost:5173,http://10.0.2.2:8080,http://192.168.1.111:8081}
+
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:3000}
+
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME:ddnijcdpr}
+    api-key: ${CLOUDINARY_API_KEY:489722687518383}
+    api-secret: ${CLOUDINARY_API_SECRET:pFNNaLV8_RllgnyNh7Xkfn-nr8Y}
+
+# ======================== Swagger UI ========================
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+  show-actuator: false
+
+# ======================== Logging ========================
+logging:
+  level:
+    com.turfbooking: INFO
+    org.hibernate.SQL: WARN
+    org.springframework.security: WARN
