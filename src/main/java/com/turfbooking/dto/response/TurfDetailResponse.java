@@ -28,6 +28,7 @@ public class TurfDetailResponse {
     private String closingTime;
 
     private List<String> imageUrls;
+    private List<TurfImageResponse> images;
     private String primaryImage;
     private List<String> sports;
 

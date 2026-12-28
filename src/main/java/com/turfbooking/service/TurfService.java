@@ -1,6 +1,7 @@
 package com.turfbooking.service;
 
 import com.turfbooking.dto.response.TurfDetailResponse;
+import com.turfbooking.dto.response.TurfImageResponse;
 import com.turfbooking.dto.response.TurfSummaryResponse;
 import com.turfbooking.entity.Turf;
 import com.turfbooking.entity.TurfAvailability;
@@ -183,6 +184,14 @@ public class TurfService {
                         .build())
                 .collect(Collectors.toList());
 
+        List<TurfImageResponse> images = turf.getImages().stream()
+                .map(img -> TurfImageResponse.builder()
+                        .id(img.getId())
+                        .imgUrl(img.getImgUrl())
+                        .isPrimary(img.getIsPrimary())
+                        .build())
+                .collect(Collectors.toList());
+
         return TurfDetailResponse.builder()
                 .turfId(turf.getTurfId())
                 .turfName(turf.getTurfName())
@@ -196,6 +205,7 @@ public class TurfService {
                 .closingTime(turf.getClosingTime() != null
                         ? turf.getClosingTime().toString() : null)
                 .imageUrls(imageUrls)
+                .images(images)
                 .primaryImage(primaryImage)
                 .sports(sportNames)
                 .ownerName(turf.getOwner().getUserName())
